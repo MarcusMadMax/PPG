@@ -1,0 +1,191 @@
+@use "breakpoints";
+@use "colors";
+
+//Queenstown Generic
+.queenstown {
+  position: relative;
+  width: 100vw;
+  height: 100%;
+  bottom: -1.5em;
+  overflow-x: hidden;
+
+  @include breakpoints.respond-to("bp3") {
+    bottom: -2.65em;
+  }
+
+  main {
+    position: relative;
+    width: 100%;
+
+    .color {
+      position: fixed;
+      z-index: 1;
+      top: 0;
+      width: 100%;
+      height: 5em;
+      clip-path: polygon(0 0%, 100% 0, 100% 80%, 0% 100%);
+      background-image: url(assets/img/backgrounds/deep-blue-texture-background-sm.webp);
+
+      @include breakpoints.respond-to("bp2") {
+        display: none;
+      }
+    }
+
+    .bg-img {
+      position: fixed;
+      width: 100%;
+      height: 60%;
+      top: 0;
+
+      @include breakpoints.respond-to("bp1.5") {
+        height: 70%;
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        height: 90%;
+        top: 0;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      img {
+        height: -webkit-fill-available;
+        min-width: 100vw;
+      }
+    }
+
+    .article {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      margin-top: 52%;
+      background-image: url(assets/img/backgrounds/deep-blue-texture-background-sm.webp);
+      background-size: cover;
+      clip-path: polygon(0 1.15%, 100% 0, 100% 100%, 0% 100%);
+
+      @include breakpoints.respond-to("bp1.5") {
+        margin-top: 59%;
+      }
+
+      @include breakpoints.respond-to("bp2") {
+        margin-top: 43%;
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        margin-top: 39%;
+      }
+
+      h1 {
+        width: 100;
+        text-align: center;
+        padding-top: 1em;
+        text-transform: uppercase;
+        color: colors.$neutral-color;
+
+        @include breakpoints.respond-to("bp2") {
+          font-size: 2em;
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          font-size: 4em;
+        }
+      }
+
+      p {
+        color: colors.$neutral-color;
+        padding: 0.5em 1.5em;
+        text-align: justify;
+        font-weight: 100;
+        margin: 0 auto 3em auto;
+
+        @include breakpoints.respond-to("bp1.5") {
+          width: 70%;
+        }
+
+        @include breakpoints.respond-to("bp2") {
+          font-size: 1.25em;
+          width: 80%;
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          font-size: 2em;
+          // width: 50%;
+        }
+      }
+
+      .links {
+        position: relative;
+        width: 70%;
+        margin: 0 auto;
+        padding-bottom: 5em;
+
+        @include breakpoints.respond-to("bp2") {
+          display: flex;
+          justify-content: center;
+          width: 100%;
+        }
+
+        a {
+          position: relative;
+          width: 100%;
+          height: 8em;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          margin: 0.25em 0;
+          background-color: rgba($color: colors.$neutral-color, $alpha: 0.25);
+          color: colors.$neutral-color;
+          font-size: 1.25em;
+          letter-spacing: 0.15em;
+          text-decoration: none;
+          text-align: center;
+          transition: all 1s ease-in-out;
+
+          @include breakpoints.respond-to("bp2") {
+            margin: 0 0.25em;
+            flex: 0 0 18%;
+          }
+
+          span {
+            color: colors.$ppg-red;
+            transition: all 1s ease-in-out;
+          }
+
+          @include breakpoints.respond-to("bp1.5") {
+            &:hover {
+              color: colors.$white-color;
+              text-shadow: 5px 5px 5px black;
+              background-color: rgba($color: colors.$neutral-color, $alpha: 0.45);
+            }
+
+            &:hover > span {
+              color: colors.$neutral-color;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .patch {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    width: 100%;
+    height: 20em;
+    background-image: url(assets/img/backgrounds/deep-blue-texture-background-sm.jpg);
+    background-size: cover;
+
+    @include breakpoints.respond-to("bp3") {
+      height: 14em;
+    }
+  }
+}

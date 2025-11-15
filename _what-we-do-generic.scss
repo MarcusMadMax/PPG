@@ -1,0 +1,222 @@
+@use "breakpoints";
+@use "colors";
+
+//Queenstown Generic
+.queenstown-generic {
+    width: 100vw;
+    height: 100%;
+
+    .bg-img {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        img {
+            object-fit: cover;
+            object-position: center;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    main {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 100vh;
+        padding: 6em 2em 3em 2em;
+
+        .temabuilding {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            margin: 2em auto;
+            padding-right: 0;
+            padding-left: 0;
+
+            #teambuilding-article {
+                position: relative;
+                padding-top: 1em;
+                width: 100%;
+                height: 100%;
+                background-color: rgba($color: colors.$neutral-color, $alpha: 0.95);
+                border-radius: 10px;
+                box-shadow: 0px 0px 5px colors.$main-color;
+                overflow-y: scroll;
+
+                #teambuilding-article-header {
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                    height: 6.25em;
+                    padding: 0 1em;
+                    overflow: hidden;
+
+                    h1 {
+                        width: 100%;
+                        color: colors.$main-color;
+                        text-transform: uppercase;
+                        font-weight: 700;
+                        line-height: 1.5em;
+                        font-size: 1.5em;
+
+                        span {
+                            position: relative;
+                            display: inline;
+                            left: 130%;
+                            color: colors.$ppg-red;
+                            transition: all 1s ease-in-out;
+                            transition-delay: 1.2s;
+                        }
+
+                        .animate-span {
+                            left: 0;
+                            color: colors.$ppg-blue;
+                        }
+
+                        @include breakpoints.respond-to("bp3") {
+                            font-size: 2em;
+                        }
+                    }
+
+                    @include breakpoints.respond-to("bp2") {
+                        padding: 0 5em;
+                    }
+
+                    @include breakpoints.respond-to("bp3") {
+                        padding: 0 7em;
+                    }
+                }
+
+                .teambuilding-article-paragraph {
+                    width: 80%;
+                    margin: 0 auto;
+
+                    p {
+                        position: relative;
+                        color: colors.$main-color;
+                        line-height: 2em;
+
+                        a {
+                            text-align: justify;
+                            text-decoration: none;
+                            color: colors.$ppg-red;
+                        }
+
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            bottom: -10px;
+                            left: 0;
+                            width: 100%;
+                            height: 1px;
+                            background-color: colors.$ppg-blue;
+                        }
+                    }
+                }
+
+                .teambuilding-article-img {
+                    display: none;
+
+                    @include breakpoints.respond-to("bp1.5") {
+                        display: block;
+                        margin-top: 2em;
+                        width: 100%;
+                        // height: 100%;
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: fit;
+                        }
+                    }
+                }
+
+                @include breakpoints.respond-to("bp1.5") {
+                    justify-content: center;
+
+                    p {
+                        padding: 1em 3em 0 3em;
+                    }
+                }
+
+                @include breakpoints.respond-to("bp2") {
+                    justify-content: center;
+                }
+
+                @include breakpoints.respond-to("bp3") {
+                    overflow: unset;
+                }
+            }
+
+            #dynamics {
+                display: none;
+
+                @include breakpoints.respond-to("bp1.5") {
+                    display: block;
+                    position: absolute;
+                    overflow: hidden;
+                    padding-right: 1em;
+                    top: 25%;
+                    right: 100%;
+
+                    h3 {
+                        position: relative;
+                        color: colors.$main-color;
+                        font-weight: 100;
+                        left: 130%;
+                        transition: all 2s;
+                        transition-delay: 3s;
+                    }
+                }
+
+                .slide-in {
+                    left: 0;
+                    text-shadow: 0px 0px 5px colors.$white-color;
+                }
+            }
+
+            #support {
+                display: none;
+
+                @include breakpoints.respond-to("bp1.5") {
+                    display: block;
+                    position: absolute;
+                    overflow: hidden;
+                    padding-left: 1em;
+                    top: 75%;
+                    left: 100%;
+
+                    h3 {
+                        position: relative;
+                        color: colors.$main-color;
+                        font-weight: 100;
+                        left: -130%;
+                        transition: all 2s;
+                        transition-delay: 4s;
+                    }
+                }
+
+                .slide-in {
+                    left: 0;
+                    text-shadow: 0px 0px 5px colors.$white-color;
+                }
+            }
+
+            @include breakpoints.respond-to("bp1.5") {
+                width: 60%;
+            }
+
+            @include breakpoints.respond-to("bp2.5") {
+                width: 70%;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+                width: 40%;
+            }
+        }
+    }
+}

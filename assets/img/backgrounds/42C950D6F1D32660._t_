@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="1708.996px" height="1491.771px" viewBox="0 0 1708.996 1491.771" enable-background="new 0 0 1708.996 1491.771"
+	 xml:space="preserve">
+<pattern  x="137.304" y="1431.892" width="6000" height="3375" patternUnits="userSpaceOnUse" id="Unnamed_Pattern" viewBox="0 -3375 6000 3375" overflow="visible">
+	<g>
+		<polygon fill="none" points="0,-3375 6000,-3375 6000,0 0,0 		"/>
+		<defs>
+			<filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="0" y="0" width="6000" height="3375.12">
+				<feColorMatrix  type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+			</filter>
+		</defs>
+		<mask maskUnits="userSpaceOnUse" x="0" y="0" width="6000" height="3375.12" id="SVGID_1_">
+			<g filter="url(#Adobe_OpacityMaskFilter)">
+				<g>
+					<g>
+						<defs>
+							<rect id="SVGID_2_" y="-3375" width="6000" height="3375"/>
+						</defs>
+						<clipPath id="SVGID_3_">
+							<use xlink:href="#SVGID_2_"  overflow="visible"/>
+						</clipPath>

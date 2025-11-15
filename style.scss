@@ -1,0 +1,2167 @@
+@use "sass:color";
+@use "breakpoints";
+@use "header";
+@use "animations";
+@use "footer";
+@use "events-generic";
+@use "what-we-do-generic";
+@use "queenstown";
+@use "colors";
+@use "mixins";
+@use "index";
+
+// :root{
+//     --animate-delay: 2s;
+// }
+
+* {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  font-family: "Ubuntu", sans-serif !important;
+  overflow-x: hidden;
+}
+
+//Home
+.home-page {
+  main {
+    width: 100vw;
+
+    .carousel {
+      &:hover .carouseltooltip {
+        display: block;
+      }
+
+      .carouseltooltip {
+        display: none;
+        background: #c8c8c8;
+        margin-left: 15px;
+        padding: 10px;
+        position: absolute;
+        z-index: 1000;
+        width: auto;
+        height: auto;
+      }
+
+      .carousel-control-next,
+      .carousel-control-prev {
+        height: fit-content;
+        width: fit-content;
+        top: 50%;
+        padding: 0.5em;
+        margin: 0 2em;
+        border-radius: 50%;
+        background-color: colors.$ppg-red;
+      }
+
+      .carousel-indicators {
+        z-index: 1;
+      }
+    }
+
+    .home-page-quote-section {
+      position: relative;
+      width: 100vw;
+      height: 100%;
+      padding-top: 2em;
+      box-sizing: border-box;
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      h1 {
+        position: relative;
+        text-align: center;
+        font-weight: 300;
+        font-size: 3em;
+        color: colors.$white-color;
+        text-transform: uppercase;
+        color: colors.$white-color;
+        font-weight: 700;
+        text-shadow: 0px 0px 15px colors.$ppg-red;
+      }
+
+      p {
+        color: colors.$white-color;
+        text-align: center;
+        font-size: 0.65em;
+        letter-spacing: 0.15em;
+        font-weight: 100;
+        text-transform: uppercase;
+      }
+
+      @include breakpoints.respond-to("bp1.5") {
+        h1 {
+          font-size: 4.5em;
+        }
+
+        p {
+          font-size: 1em;
+        }
+      }
+
+      @include breakpoints.respond-to("bp2") {
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        h1 {
+          font-size: 7em;
+        }
+
+        p {
+          font-size: 2em;
+        }
+      }
+
+      .awards {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        width: 90vw;
+        margin: 0 auto;
+        padding-bottom: 2em;
+
+        .award {
+          position: relative;
+          margin: 0 1em;
+          cursor: pointer;
+
+          > :hover {
+            opacity: 0.8;
+          }
+
+          .awards-tooltip {
+            position: absolute;
+            z-index: 100;
+            top: 0;
+            left: 1em;
+            background-color: colors.$neutral-color;
+            color: colors.$ppg-red;
+            text-align: center;
+            padding: 0em 1.5em;
+            border-radius: 5px;
+            opacity: 0;
+            transition: all 1s ease-in-out;
+          }
+
+          &:hover .awards-tooltip {
+            opacity: 1;
+            animation: shake 500ms ease-in-out forwards 10;
+          }
+
+          @keyframes shake {
+            0% {
+              transform: rotate(2deg);
+            }
+            50% {
+              transform: rotate(-3deg);
+            }
+            70% {
+              transform: rotate(3deg);
+            }
+            100% {
+              transform: rotate(0deg);
+            }
+          }
+
+          svg {
+            width: 100%;
+            height: 100%;
+            transition: all 1s ease-in-out;
+          }
+
+          &:nth-child(1) {
+            position: relative;
+            animation: awards-move-right ease-in-out 2s 1;
+          }
+
+          &:nth-child(2) {
+            position: relative;
+            animation: awards-move-left ease-in-out 2s 1;
+          }
+
+          @keyframes awards-move-left {
+            0% {
+              transform: scale(0);
+            }
+            100% {
+              transform: scale(1);
+            }
+          }
+
+          @keyframes awards-move-right {
+            0% {
+              transform: scale(0);
+            }
+            100% {
+              transform: scale(1);
+            }
+          }
+
+          @include breakpoints.respond-to("bp2") {
+            margin: 0 4em;
+          }
+        }
+
+        #finalist-excell,
+        #finalist-support {
+          .excell-letter {
+            animation: kaboom 2s ease alternate infinite;
+
+            &:nth-child(1) {
+              animation-delay: 0.1s;
+            }
+            &:nth-child(2) {
+              animation-delay: 0.2s;
+            }
+            &:nth-child(3) {
+              animation-delay: 0.3s;
+            }
+            &:nth-child(4) {
+              animation-delay: 0.4s;
+            }
+            &:nth-child(5) {
+              animation-delay: 0.5s;
+            }
+            &:nth-child(6) {
+              animation-delay: 0.6s;
+            }
+          }
+
+          .support-letter {
+            animation: kaboom 1.7s ease alternate infinite;
+
+            &:nth-child(1) {
+              animation-delay: 0.1s;
+            }
+            &:nth-child(2) {
+              animation-delay: 0.2s;
+            }
+            &:nth-child(3) {
+              animation-delay: 0.3s;
+            }
+            &:nth-child(4) {
+              animation-delay: 0.4s;
+            }
+            &:nth-child(5) {
+              animation-delay: 0.5s;
+            }
+            &:nth-child(6) {
+              animation-delay: 0.6s;
+            }
+          }
+        }
+
+        @keyframes kaboom {
+          90% {
+            transform: scale(1);
+          }
+          100% {
+            transform: scale(1.1);
+          }
+        }
+      }
+
+      #rolling-banner {
+        position: relative;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-decoration: none;
+        margin-top: 1em;
+        overflow: hidden;
+        background-color: rgba($color: #000000, $alpha: 0.25);
+
+        a {
+          text-decoration: none;
+          padding: 1em 0;
+
+          span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba($color: colors.$white-color, $alpha: 0.1);
+            width: 120%;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 2em;
+            font-weight: 700;
+
+            @include breakpoints.respond-to("bp1.5") {
+              font-size: 2.5em;
+              letter-spacing: 0.5em;
+              width: 110%;
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              font-size: 2em;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+              width: 130%;
+              font-size: 4em;
+            }
+          }
+
+          h2 {
+            position: relative;
+            width: 140%;
+            margin-bottom: 0;
+            animation: flow 15s infinite linear;
+            color: colors.$neutral-color;
+            font-size: 1em;
+            text-align: center;
+            text-transform: uppercase;
+
+            @include breakpoints.respond-to("bp1.5") {
+              letter-spacing: 0.2em;
+              font-size: 1.4em;
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              width: 150%;
+              letter-spacing: 0.25em;
+              font-size: 1.8em;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+              letter-spacing: 0.15em;
+              font-size: 3em;
+            }
+          }
+
+          @keyframes flow {
+            0% {
+              transform: translateX(100%);
+              opacity: 0;
+            }
+            50% {
+              transform: translateX(0);
+              opacity: 1;
+            }
+            100% {
+              transform: translateX(-100%);
+              opacity: 0;
+            }
+          }
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          margin-top: 2em;
+        }
+      }
+    }
+
+    .link-section {
+      position: relative;
+      width: 100vw;
+      height: auto;
+
+      ul {
+        @include mixins.image-links;
+
+        @include breakpoints.respond-to("bp1.5") {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+
+          li {
+            flex: 1 0 50%;
+          }
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          li {
+            flex: 1 0 25%;
+          }
+        }
+      }
+    }
+
+    .main-section {
+      position: relative;
+      overflow: hidden;
+      width: 100vw;
+      height: 40vh;
+
+      .main-section-bkg {
+        position: relative;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        filter: brightness(80%);
+      }
+
+      .main-section-am-cup-bkg {
+        position: absolute;
+        bottom: 0;
+        bottom: -3vh;
+        right: -100vw;
+        height: auto;
+        width: 250%;
+      }
+
+      .main-section-am-cup-boat {
+        position: absolute;
+        bottom: 0;
+        bottom: -3vh;
+        right: -75vw;
+        height: auto;
+        width: 250%;
+      }
+
+      .main-section-txt {
+        position: absolute;
+        width: 60vw;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0;
+        padding: 0 1em 3em 1.5em;
+        box-sizing: border-box;
+
+        h1 {
+          position: relative;
+          font-size: 0.75em;
+          font-weight: 300;
+          color: colors.$white-color;
+          line-height: 2.5em;
+          text-transform: uppercase;
+        }
+      }
+
+      @include breakpoints.respond-to("bp1.5") {
+        height: 50vh;
+
+        .main-section-am-cup-boat {
+          bottom: 0;
+          right: -55vw;
+          width: 150vw;
+        }
+
+        .main-section-txt {
+          width: 30em;
+          margin: 2em 0 0 2em;
+
+          h1 {
+            font-size: 1.5em;
+            line-height: 1.5em;
+          }
+        }
+      }
+
+      @include breakpoints.respond-to("bp2") {
+        height: 40vh;
+
+        .main-section-am-cup-boat {
+          bottom: 0;
+          right: -55vw;
+          width: 150vw;
+        }
+
+        .main-section-txt {
+          width: 50vw;
+
+          // h1{
+          //     line-height: 1em;
+          // }
+        }
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        height: 80vh;
+
+        .main-section-am-cup-bkg {
+          bottom: -5vh;
+          right: -70vw;
+          width: 170vw;
+        }
+
+        .main-section-am-cup-boat {
+          bottom: -5vh;
+          right: -65vw;
+          width: 200vw;
+        }
+
+        .main-section-txt {
+          width: 50vw;
+          padding: 0 1em 15em 2em;
+
+          h1 {
+            font-size: 2.5vw;
+          }
+        }
+      }
+    }
+
+    .what-we-do-section {
+      width: 100%;
+      position: relative;
+      padding-top: 2em;
+
+      // .what-we-do-section-bg-img{
+      //     position: fixed;
+      //     z-index: -1;
+      //     top: 0;
+      //     width: 100vw;
+      //     height: 100vh;
+
+      //     img{
+      //         height: 100%;
+      //         width: 100%;
+      //     }
+
+      //     filter: opacity(0.2);
+      //     display: block;
+      // }
+
+      .what-we-do-section-content {
+        width: 100%;
+        height: auto;
+
+        .what-we-do-section-content-header {
+          position: relative;
+
+          h1 {
+            position: relative;
+            font-size: 2em;
+            font-weight: 700;
+            text-align: center;
+            color: colors.$ppg-blue;
+            padding: 0.5em 0;
+            text-transform: uppercase;
+          }
+
+          .brush-stroke {
+            position: absolute;
+            top: 2.5em;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14em;
+            height: 1.5em;
+
+            @include breakpoints.respond-to("bp1.5") {
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              top: 5em;
+              width: 30em;
+              height: 3em;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+            }
+          }
+        }
+
+        ul {
+          @include mixins.image-links;
+        }
+
+        .view-more {
+          @include mixins.the-buttons;
+          margin: 4em auto 6em auto;
+          width: 40%;
+          padding: 0.5em;
+
+          a {
+            text-decoration: none;
+            color: colors.$white-color;
+          }
+        }
+      }
+
+      @include breakpoints.respond-to("bp1.5") {
+        .what-we-do-section-content {
+          .what-we-do-section-content-header {
+            font-size: 1.5em;
+          }
+
+          ul {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+
+            li {
+              flex: 1 0 33.3%;
+
+              .list-items {
+                .list-comments {
+                  width: 80%;
+                  left: 50%;
+                  transform: translateX(-50%);
+
+                  a {
+                    font-size: 2em;
+                  }
+
+                  button {
+                    width: 16em;
+                  }
+                }
+              }
+            }
+          }
+
+          .view-more {
+            width: 15em;
+
+            a {
+              font-size: 2em;
+            }
+          }
+        }
+      }
+
+      @include breakpoints.respond-to("bp2") {
+        .what-we-do-section-content {
+          .what-we-do-section-content-header {
+            h1 {
+              font-size: 4em;
+            }
+          }
+        }
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        .what-we-do-section-content {
+          .view-more {
+            a {
+              transition: all 1s;
+
+              &:hover {
+                color: rgba($color: colors.$ppg-red, $alpha: 1);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//About
+.about-page {
+  main {
+    width: 100vw;
+
+    span {
+      color: colors.$ppg-red;
+      font-weight: 900;
+    }
+
+    a {
+      display: block;
+      width: 80%;
+      margin: 0 auto;
+      font-size: 1em;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      color: rgba($color: colors.$neutral-color, $alpha: 0.5);
+      text-decoration: none;
+      transition: all 1s;
+
+      @include breakpoints.respond-to("bp1.5") {
+        font-size: 1.25em;
+      }
+
+      @include breakpoints.respond-to("bp2") {
+        font-size: 1.75em;
+      }
+
+      &:hover {
+        color: colors.$ppg-red;
+      }
+    }
+
+    .top-section {
+      position: relative;
+      height: 45vh;
+      // border: 3px solid red;
+
+      .main-img {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 0;
+        width: 100vw;
+        height: 55vh;
+
+        img {
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+          object-position: bottom;
+        }
+
+        @include breakpoints.respond-to("bp1.5") {
+          height: 52vh;
+        }
+      }
+    }
+
+    .about-section {
+      position: relative;
+      width: 100vw;
+      height: 100%;
+      padding: 4em 0;
+      box-sizing: border-box;
+      background-color: colors.$main-color;
+      overflow: hidden;
+
+      .the-header {
+        position: relative;
+        width: 80%;
+        margin: 0 auto;
+        text-transform: uppercase;
+
+        h1 {
+          text-align: left;
+          color: colors.$neutral-color;
+        }
+      }
+
+      .the-paragraph {
+        position: relative;
+        margin: 0 auto;
+        padding: 1em 0;
+        width: 80%;
+
+        @include breakpoints.respond-to("bp1.5") {
+          width: 70%;
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          width: 60%;
+        }
+
+        p {
+          color: colors.$white-color;
+          font-weight: 100;
+
+          @include breakpoints.respond-to("bp2") {
+            font-size: 1.25em;
+          }
+        }
+
+        ul {
+          padding: 0.5em 0;
+          color: colors.$white-color;
+          font-weight: 100;
+
+          li {
+            list-style-type: disc;
+            list-style-position: inside;
+            margin: 0.5em 0;
+
+            @include breakpoints.respond-to("bp2") {
+              font-size: 1.25em;
+            }
+          }
+        }
+      }
+
+      img {
+        position: absolute;
+        top: 10em;
+        left: 0;
+        width: 100%;
+        height: 75%;
+        opacity: 0.4;
+
+        @include breakpoints.respond-to("bp1.5") {
+          opacity: 0.3;
+        }
+      }
+    }
+
+    .image-section {
+      width: 100vw;
+      position: relative;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-position: center;
+      }
+    }
+
+    .clients-section {
+      position: relative;
+      width: 100vw;
+      height: 100%;
+      background-color: colors.$white-color;
+      padding: 1em 0;
+
+      .clients-section-content {
+        h3 {
+          @include mixins.about-header3;
+        }
+        .brush-stroke {
+          display: block;
+          width: 12em;
+          height: 1em;
+          margin: -1.15em auto 0 auto;
+
+          @include breakpoints.respond-to("bp1.5") {
+            height: 2em;
+            width: 25em;
+            margin: -1.7em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp2") {
+            height: 2.5em;
+            width: 30em;
+            margin: -2em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp3") {
+            width: 45em;
+            height: 3.5em;
+            margin-top: -2.25em;
+          }
+        }
+
+        .clients {
+          width: 90%;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          margin: 1em auto;
+
+          @include breakpoints.respond-to("bp3") {
+            width: 70%;
+          }
+
+          img {
+            width: 20%;
+            background-color: rgba($color: colors.$white-color, $alpha: 0.1);
+            border-radius: 0.5em;
+            padding: 0.5em;
+            box-shadow: inset -1px -1px 6px black;
+            box-sizing: border-box;
+            margin: 0.5em;
+            transition: 1s;
+
+            @include breakpoints.respond-to("bp3") {
+              width: 10%;
+            }
+          }
+
+          :hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+
+    .certification-section {
+      position: relative;
+      bottom: 0;
+      width: 100vw;
+      padding: 3em 0;
+      background-color: colors.$main-color;
+
+      .certification-content {
+        width: 80%;
+        margin: 0 auto;
+
+        h3 {
+          @include mixins.about-header3;
+        }
+
+        .brush-stroke {
+          display: block;
+          width: 16em;
+          height: 1em;
+          margin: -1.15em auto 0 auto;
+
+          @include breakpoints.respond-to("bp1.5") {
+            height: 2em;
+            width: 30em;
+            margin: -1.7em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp2") {
+            height: 2.5em;
+            width: 40em;
+            margin: -2em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp3") {
+            width: 56em;
+            height: 3.5em;
+            margin-top: -2.25em;
+          }
+        }
+
+        p {
+          @include mixins.about-paragraphs;
+        }
+      }
+
+      .certification-content-img {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        img {
+          width: 4em;
+          height: auto;
+          object-fit: contain;
+          background-color: colors.$white-color;
+          border-radius: 0.5em;
+          padding: 0.5em;
+          margin: 0.5em;
+          box-sizing: border-box;
+          box-shadow: inset 2px 2px 5px black;
+
+          @include breakpoints.respond-to("bp2") {
+            width: 6em;
+            margin: 1em;
+          }
+        }
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -5em;
+        width: 100vw;
+        height: 5em;
+        background-color: colors.$white-color;
+      }
+    }
+
+    .mission-statement {
+      position: relative;
+      width: 100vw;
+      padding: 3em 0;
+      background-color: colors.$neutral-color;
+
+      .mission-statement-content {
+        width: 90%;
+        margin: 0 auto;
+
+        h3 {
+          @include mixins.about-header3;
+        }
+
+        .brush-stroke {
+          display: block;
+          width: 18em;
+          height: 1em;
+          margin: -1.15em auto 0 auto;
+
+          @include breakpoints.respond-to("bp1.5") {
+            height: 2em;
+            width: 35em;
+            margin: -1.7em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp2") {
+            height: 2.5em;
+            width: 45em;
+            margin: -2em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp3") {
+            width: 65em;
+            height: 3.5em;
+            margin-top: -2.25em;
+          }
+        }
+
+        p {
+          @include mixins.about-paragraphs;
+          color: colors.$main-color;
+        }
+      }
+    }
+
+    .sustainability-policy {
+      @include mixins.about-background-sections;
+
+      .sustainability-policy-content {
+        width: 80%;
+        margin: 0 auto;
+
+        h3 {
+          @include mixins.about-header3;
+        }
+
+        .brush-stroke {
+          display: block;
+          width: 17em;
+          height: 1em;
+          margin: -1.15em auto 0 auto;
+
+          @include breakpoints.respond-to("bp1.5") {
+            height: 2em;
+            width: 35em;
+            margin: -1.7em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp2") {
+            height: 2.5em;
+            width: 45em;
+            margin: -2em auto 0 auto;
+          }
+
+          @include breakpoints.respond-to("bp3") {
+            width: 65em;
+            height: 3.5em;
+            margin-top: -2.25em;
+          }
+        }
+
+        p {
+          @include mixins.about-paragraphs;
+        }
+      }
+    }
+  }
+}
+
+//Our Work
+.what-we-do-page {
+  main {
+    .taxonomy {
+      .taxonomy-control-container {
+        position: relative;
+        background: linear-gradient(
+          0deg,
+          rgba(colors.$main-color, 1) 50%,
+          rgba(colors.$white-color, 1) 70%
+        );
+
+        @include breakpoints.respond-to("bp1.5") {
+          background: linear-gradient(
+            0deg,
+            rgba(colors.$main-color, 1) 50%,
+            rgba(colors.$white-color, 1) 90%
+          );
+        }
+
+        .taxonomy-control-container-bkg {
+          position: relative;
+          width: 100vw;
+          height: 14em;
+          background-image: url("./assets/img/backgrounds/footer-background-dark2.svg");
+          background-repeat: no-repeat;
+          background-position: bottom;
+          background-size: cover;
+        }
+
+        .color {
+          display: block;
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: 0;
+          width: 100vw;
+          height: 1em;
+          background-color: colors.$main-color;
+        }
+
+        .taxonomy-control-container-buttons {
+          position: absolute;
+          top: 4em;
+          left: 50%;
+          width: 90%;
+          transform: translateX(-50%);
+          display: flex;
+          flex-wrap: wrap;
+
+          @include breakpoints.respond-to("bp1.5") {
+            margin-top: 2em;
+          }
+
+          @include breakpoints.respond-to("bp3") {
+            top: 6em;
+            justify-content: center;
+          }
+
+          :nth-child(1) {
+            color: red;
+            transition: all 0.5s ease-in-out;
+
+            &:hover {
+              color: colors.$neutral-color;
+            }
+          }
+
+          button {
+            height: 4em;
+            flex: 1 0 6em;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 0.5em;
+            box-sizing: border-box;
+            margin: 0.5em;
+            border-radius: 0.5em;
+            background-color: colors.$white-color;
+            color: colors.$main-color;
+            line-height: 0.95em;
+
+            &:focus {
+              outline: none;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+              flex: 0 0 auto;
+              font-size: 1.25em;
+              font-weight: 100;
+              background-color: transparent;
+              color: colors.$white-color;
+              text-transform: uppercase;
+              border-radius: 0;
+              padding: 0 0.25em;
+              width: auto;
+              margin: -3em 1.5em 1.5em 1.5em;
+              transition: all 0.5s ease-out;
+
+              &:hover {
+                color: colors.$ppg-red;
+              }
+
+              &::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 1.25em;
+                transform: translateX(-50%);
+                margin: 0 auto;
+                height: 1px;
+                background-color: colors.$ppg-red;
+                width: 0;
+                transition: all 0.5s ease-out;
+              }
+
+              &:hover::after {
+                width: 100%;
+              }
+            }
+          }
+        }
+
+        .container {
+          z-index: -1;
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          width: 100vw;
+          height: auto;
+          padding: 3em 1em;
+          box-sizing: border-box;
+
+          .events {
+            height: auto;
+            flex: 1 0 33.3%;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center;
+            }
+          }
+        }
+      }
+    }
+
+    .quote-section {
+      position: relative;
+      width: 100vw;
+      padding-top: 1em;
+      background-color: rgba($color: colors.$main-color, $alpha: 0.1);
+      background-image: none;
+
+      h3 {
+        position: relative;
+        z-index: 2;
+        color: colors.$main-color;
+        font-weight: 100;
+        letter-spacing: 0.05em;
+        text-align: center;
+        font-size: 1em;
+      }
+
+      .brush-stroke {
+        position: relative;
+        top: -1.25em;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 0;
+        width: 70vw;
+        height: 1.25em;
+      }
+
+      @include breakpoints.respond-to("bp1.5") {
+        padding: 2em 0 3em 0;
+
+        h3 {
+          font-size: 2em;
+          padding: 0 0.5em 0 0.5em;
+        }
+
+        .brush-stroke {
+          top: -1.15em;
+          width: 85vw;
+          height: 2em;
+        }
+
+        &::before {
+          top: 21.5em;
+        }
+      }
+
+      @include breakpoints.respond-to("bp2") {
+        h3 {
+          font-size: 2em;
+          width: 80%;
+          margin: 0 auto;
+        }
+
+        .brush-stroke {
+          top: -1em;
+        }
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        height: 100%;
+        margin-bottom: 1em;
+
+        .brush-stroke {
+          top: -1em;
+          width: 50vw;
+          height: 2em;
+        }
+
+        h3 {
+          width: 60%;
+          margin: 0 auto;
+          font-weight: 100;
+          font-size: 2em;
+        }
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -4em;
+        left: 0;
+        width: 100vw;
+        height: 4em;
+        background-color: inherit;
+      }
+    }
+  }
+
+  //Animation
+  .no-tax {
+    opacity: 0;
+    transition: all 1s ease;
+  }
+  .tax {
+    transform: scale(1);
+    transition: all 1s ease;
+  }
+}
+
+//Our Team
+.team-page {
+  .our-team {
+    width: 100vw;
+    background: linear-gradient(
+      180deg,
+      rgba(colors.$main-color, 1) 90%,
+      rgba(colors.$main-color, 0.25) 100%
+    );
+    padding: 1em 0 10em 0;
+    margin-bottom: -5em;
+    box-sizing: border-box;
+
+    .meat-our-team-top-section {
+      margin: 4em 0 0 0;
+
+      @include breakpoints.respond-to("bp2") {
+        margin: 5em 0 0 0;
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        width: 80%;
+        margin: 5em auto 5em auto;
+      }
+
+      h1 {
+        color: colors.$white-color;
+        font-size: 1.7em;
+        width: 80%;
+        margin: 0.5em auto 0.5em auto;
+
+        @include breakpoints.respond-to("bp1.5") {
+          font-size: 2.5em;
+          margin-top: 0.5em;
+        }
+
+        @include breakpoints.respond-to("bp2") {
+          width: 87%;
+          font-size: 2.5em;
+          margin: 1em auto 0 auto;
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          margin-top: 1em;
+          margin-bottom: 1em;
+          font-size: 4em;
+        }
+      }
+
+      .meat-our-team-top-section-flex {
+        margin: 2em 0;
+
+        @include breakpoints.respond-to("bp2") {
+          padding: 0 2em;
+          box-sizing: border-box;
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          // display: flex;
+          // justify-content: center;
+          // align-content: flex-start;
+          // width: 90%;
+          // margin: 0 auto;
+        }
+
+        .meat-our-team-top-section-image {
+          width: auto;
+          margin-bottom: 1em;
+
+          @include breakpoints.respond-to("bp1.5") {
+          }
+
+          @include breakpoints.respond-to("bp2") {
+          }
+
+          @include breakpoints.respond-to("bp3") {
+          }
+
+          img {
+            position: relative;
+            width: 100%;
+            object-fit: contain;
+
+            @include breakpoints.respond-to("bp1.5") {
+              display: block;
+              width: 80%;
+              margin: 0 auto;
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              margin: 0 auto;
+              // height: 15em;
+              // width: 60%;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+            }
+          }
+        }
+
+        .meat-our-team-top-section-flex-article {
+          width: 80%;
+          margin: 0 auto;
+
+          @include breakpoints.respond-to("bp2") {
+            // width: 60%;
+            // margin: 0 auto;
+          }
+
+          h5 {
+            font-size: 1em;
+            color: colors.$white-color;
+            font-weight: 100;
+
+            @include breakpoints.respond-to("bp1.5") {
+              font-size: 1.5em;
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              font-size: 1.25em;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+              font-size: 1.55em;
+            }
+          }
+
+          p {
+            color: colors.$neutral-color;
+            font-weight: 100;
+
+            @include breakpoints.respond-to("bp1.5") {
+              font-size: 1.2em;
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              font-size: 1.5em;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+            }
+          }
+        }
+      }
+    }
+
+    .get-in-touch {
+      width: 100%;
+      padding: 0.5em 0;
+      margin: 1em 0;
+      background-color: rgba($color: colors.$white-color, $alpha: 0.5);
+
+      @include breakpoints.respond-to("bp2") {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      @include breakpoints.respond-to("bp3") {
+        width: 60%;
+        margin: 2.5em auto;
+        border-radius: 0.25em;
+      }
+
+      h2 {
+        color: colors.$white-color;
+        font-size: 1.2em;
+        text-align: center;
+
+        @include breakpoints.respond-to("bp1.5") {
+          font-size: 1.25em;
+        }
+
+        @include breakpoints.respond-to("bp2") {
+          font-size: 2em;
+        }
+      }
+
+      a {
+        display: block;
+        text-align: center;
+        width: 40%;
+        margin: 0 auto;
+        color: colors.$main-color;
+        padding: 0.25em;
+        box-sizing: border-box;
+        border-radius: 0.25em;
+        background-color: rgba($color: colors.$white-color, $alpha: 0.5);
+
+        @include breakpoints.respond-to("bp1.5") {
+          font-size: 1.5em;
+        }
+
+        @include breakpoints.respond-to("bp2") {
+          flex: 0 0 20%;
+          font-size: 1.25em;
+          margin: 0;
+          text-decoration: none;
+        }
+      }
+    }
+
+    .team-members {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 0.5em 0;
+
+      // @include respond-to('bp3'){
+      //     box-sizing: border-box;
+      //     margin: 3em 0;
+      // }
+
+      .team-member {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 0 0 45%;
+        padding: 0.5em;
+        box-sizing: border-box;
+        border-radius: 0.25em;
+        margin: 0.5em;
+        background-color: rgba($color: colors.$neutral-color, $alpha: 0.5);
+        color: colors.$main-color;
+        text-align: center;
+
+        @include breakpoints.respond-to("bp1.5") {
+          flex: 0 0 25%;
+        }
+
+        @include breakpoints.respond-to("bp2") {
+          flex: 0 0 20%;
+        }
+
+        @include breakpoints.respond-to("bp3") {
+          flex: 0 0 10%;
+        }
+
+        img {
+          width: 100%;
+          border-radius: 50%;
+          box-shadow: 2px 2px 5px black;
+          margin-bottom: 0.5em;
+        }
+
+        .title {
+          h3 {
+            font-size: 1.25em;
+            font-weight: 700;
+
+            @include breakpoints.respond-to("bp3") {
+            }
+          }
+
+          h5 {
+            font: 1em;
+            font-weight: 100;
+
+            @include breakpoints.respond-to("bp3") {
+            }
+          }
+        }
+
+        button {
+          position: relative;
+          width: 80%;
+          padding: 0.25em;
+          box-sizing: border-box;
+          margin: 0.25em auto;
+          border-radius: 0.5em;
+          background-color: rgba($color: colors.$white-color, $alpha: 0.5);
+          align-self: flex-end;
+        }
+
+        p {
+          font-size: 1em;
+        }
+
+        .team-member-info {
+          display: none;
+          position: fixed;
+          z-index: 13; /* Sit on top */
+          left: 0;
+          top: 0;
+          width: 100vw;
+
+          .modal-content {
+            position: relative;
+            background: linear-gradient(
+              180deg,
+              rgba(colors.$main-color, 1) 0%,
+              rgba(colors.$white-color, 1) 20%,
+              rgba(colors.$main-color, 1) 100%
+            );
+            margin: 0 auto;
+            padding: 5em 0 10em 0;
+            overflow: scroll;
+            border: none;
+            border-radius: 0;
+            width: 100%;
+            height: 100vh;
+            animation-name: animatetop;
+            animation-duration: 1s;
+
+            @include breakpoints.respond-to("bp1.5") {
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-start;
+              padding: 14em 0 10em 0;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+              padding: 20em 0 10em 0;
+            }
+
+            .modal-header {
+              position: relative;
+              border-bottom: none;
+              display: flex;
+              justify-content: space-between;
+              width: 100%;
+
+              @include breakpoints.respond-to("bp1.5") {
+                width: 70%;
+                margin: 0 auto;
+                justify-content: center;
+                align-items: flex-start;
+              }
+
+              @include breakpoints.respond-to("bp2") {
+                align-items: flex-start;
+              }
+
+              @include breakpoints.respond-to("bp3") {
+                justify-content: center;
+                width: 60%;
+                margin: 0 auto;
+              }
+
+              .close {
+                position: absolute;
+                right: 1em;
+                top: 0;
+                cursor: pointer;
+                z-index: 2;
+                color: colors.$ppg-red;
+                font-size: 2em;
+
+                @include breakpoints.respond-to("bp1.5") {
+                  right: 0;
+                }
+
+                @include breakpoints.respond-to("bp2") {
+                }
+
+                @include breakpoints.respond-to("bp3") {
+                  right: 2em;
+                }
+              }
+
+              img {
+                width: 40%;
+                border-radius: 0.5em;
+                margin: 0 2em;
+
+                @include breakpoints.respond-to("bp1.5") {
+                  width: 40%;
+                  padding: none;
+                }
+
+                @include breakpoints.respond-to("bp2") {
+                  width: 40%;
+                }
+
+                @include breakpoints.respond-to("bp3") {
+                  width: 20%;
+                }
+              }
+
+              .title {
+                h3 {
+                  font-size: 1.75em;
+                  font-weight: 700;
+                  text-align: left;
+
+                  @include breakpoints.respond-to("bp3") {
+                    // color: $white-color;
+                  }
+                }
+
+                h5 {
+                  text-align: left;
+
+                  @include breakpoints.respond-to("bp3") {
+                    // color: $white-color;
+                  }
+                }
+              }
+            }
+
+            .modal-body {
+              padding: 0 2em;
+              box-sizing: border-box;
+
+              @include breakpoints.respond-to("bp1.5") {
+                width: 90%;
+                margin: 0 auto;
+              }
+
+              @include breakpoints.respond-to("bp2") {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                flex: 0 0 50%;
+              }
+
+              p {
+                font-size: 1.25em;
+                text-align: left;
+                scroll-behavior: smooth;
+
+                @include breakpoints.respond-to("bp1.5") {
+                  width: 70%;
+                  margin: 0 auto;
+                }
+
+                @include breakpoints.respond-to("bp2") {
+                  margin-top: 2em;
+                }
+
+                @include breakpoints.respond-to("bp3") {
+                  width: 50%;
+                  margin: 0 auto;
+                }
+              }
+
+              .contact-member {
+                margin: 1em auto;
+
+                @include breakpoints.respond-to("bp2") {
+                  justify-items: flex-end;
+                }
+
+                a {
+                  color: colors.$white-color;
+                }
+
+                svg {
+                  font-size: 2em;
+                  margin: 1em;
+
+                  @include breakpoints.respond-to("bp1.5") {
+                    font-size: 2.25em;
+                    margin: 0 1em;
+                  }
+
+                  @include breakpoints.respond-to("bp2") {
+                  }
+
+                  @include breakpoints.respond-to("bp2") {
+                    cursor: pointer;
+                  }
+                }
+              }
+            }
+          }
+
+          /* Add Animation */
+          @-webkit-keyframes animatetop {
+            from {
+              opacity: 0;
+            }
+            to {
+              opacity: 1;
+            }
+          }
+
+          @keyframes animatetop {
+            from {
+              opacity: 0;
+            }
+            to {
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//Contact
+.contact-page {
+  overflow-x: hidden;
+  margin-bottom: -5em;
+  padding-bottom: 2.5em;
+
+  main {
+    .contact-top-image {
+      position: fixed;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+
+      img {
+        object-fit: cover;
+        object-position: -15em;
+        width: 100%;
+        height: 100%;
+        filter: grayscale(0.5) brightness(0.35);
+
+        @include breakpoints.respond-to("bp1.5") {
+          object-position: -30em 100%;
+        }
+
+        @include breakpoints.respond-to("bp2") {
+          object-position: 0em 100%;
+        }
+      }
+
+      h1 {
+        position: absolute;
+        top: 10em;
+        width: 15em;
+        text-align: right;
+        color: colors.$white-color;
+        font-size: 1.5em;
+        font-weight: 500;
+        text-transform: uppercase;
+
+        @include breakpoints.respond-to("bp1.5") {
+          top: 5em;
+          font-size: 3em;
+        }
+      }
+    }
+
+    .contact-form-section {
+      position: relative;
+      z-index: 1;
+      background-color: colors.$main-color;
+      width: 100vw;
+      margin-top: 100vh;
+      padding-top: 2em;
+
+      .screen-reader-response {
+        display: none;
+      }
+
+      form {
+        .head {
+          width: 100vw;
+          p {
+            width: 90%;
+            margin: 1em auto;
+
+            @include breakpoints.respond-to("bp1.5") {
+              width: 50%;
+            }
+
+            @include breakpoints.respond-to("bp3") {
+              width: 40%;
+            }
+
+            label {
+              margin-top: 1em;
+              color: colors.$neutral-color;
+              font-size: 1.25em;
+              font-weight: 100;
+              width: 100%;
+
+              span {
+                color: colors.$ppg-red;
+              }
+
+              input,
+              textarea {
+                font-size: 1em;
+                padding: 0.25em;
+                box-sizing: border-box;
+                width: 100%;
+                outline: none;
+                border-radius: 0.15em;
+                background-color: rgba(
+                  $color: colors.$neutral-color,
+                  $alpha: 1
+                );
+              }
+            }
+            .message {
+              margin-top: 1em;
+            }
+          }
+        }
+
+        .ppg-credentials-container {
+          width: 60vw;
+          margin: 0 auto 3em auto;
+
+          @include breakpoints.respond-to("bp1.5") {
+            width: 40vw;
+          }
+
+          @include breakpoints.respond-to("bp3") {
+            width: 20vw;
+          }
+
+          p {
+            text-align: center;
+          }
+
+          .wpcf7-checkbox {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+          }
+
+          .wpcf7-list-item {
+            margin: 0;
+          }
+
+          label {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+
+            span {
+              margin-left: 0.5em;
+              font-size: 1.25em;
+              font-weight: 900;
+            }
+          }
+
+          input[type="checkbox"] {
+            width: 1.5em;
+            height: 1.5em;
+          }
+
+          input[value="Yes"] ~ span {
+            color: green;
+          }
+
+          input[value="No"] ~ span {
+            color: red;
+          }
+        }
+
+        input[type="submit"] {
+          text-align: center;
+          width: 60%;
+          height: 2em;
+          @include mixins.the-buttons;
+          color: colors.$neutral-color;
+          font-size: 1.5em;
+          padding: 0.25em 0.55em;
+          border: 2px solid;
+          transition: all 1s ease-in-out;
+
+          @include breakpoints.respond-to("bp1.5") {
+            margin-top: 2em;
+            width: 40%;
+          }
+
+          @include breakpoints.respond-to("bp2") {
+            width: 20%;
+
+            &:hover {
+              background-color: color.adjust(
+                colors.$main-color,
+                $lightness: 10%
+              );
+              color: colors.$white-color;
+            }
+          }
+        }
+
+        .submit-button {
+          p {
+            margin-bottom: 0;
+          }
+        }
+
+        .wpcf7-response-output {
+          margin: 1px solid red;
+          margin: 0 auto;
+          padding-bottom: 2em;
+          width: 80vw;
+          text-align: center;
+          border: none;
+          color: colors.$ppg-red;
+        }
+      }
+
+      .wpcf7-not-valid-tip {
+        position: absolute;
+        top: -2em;
+        right: 0;
+        color: colors.$ppg-red;
+        font-size: 1em;
+
+        @include breakpoints.respond-to("bp2") {
+          font-size: 0.75em;
+        }
+      }
+    }
+
+    .contact-address-section {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      background-color: colors.$neutral-color;
+      padding: 2em 0 4em 0;
+
+      .contact-address-section-container {
+        margin: 0 auto;
+
+        @include breakpoints.respond-to("bp3") {
+          width: 60vw;
+        }
+
+        .face {
+          background-color: colors.$main-color;
+          position: relative;
+          z-index: 6;
+          color: colors.$white-color;
+          font-weight: 400;
+          padding: 1em;
+          box-sizing: border-box;
+          border-bottom: 2px solid rgba($color: colors.$main-color, $alpha: 0.5);
+          cursor: pointer;
+
+          .face-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            @include breakpoints.respond-to("bp2") {
+              justify-content: center;
+            }
+            h3 {
+              flex: 0 0 50%;
+              font-size: 2em;
+              text-align: center;
+              text-transform: uppercase;
+
+              @include breakpoints.respond-to("bp2") {
+                flex: 0 0 30%;
+              }
+            }
+            i {
+              flex: 0 0 10%;
+            }
+          }
+        }
+
+        .logout {
+          border-bottom: none !important;
+        }
+
+        .contact-addresses {
+          position: relative;
+          display: none;
+          background-color: rgba($color: colors.$main-color, $alpha: 0.1);
+          color: colors.$ppg-red;
+
+          ul {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            @include breakpoints.respond-to("bp1.5") {
+              flex-direction: row;
+              align-items: center;
+            }
+
+            @include breakpoints.respond-to("bp2") {
+              justify-content: space-around;
+              flex-wrap: wrap;
+            }
+
+            li {
+              margin: 1em;
+
+              @include breakpoints.respond-to("bp1.5") {
+                padding: 1em 0;
+                flex: 0 0 30%;
+              }
+
+              .address {
+                a,
+                .container-address {
+                  display: flex;
+                  // justify-content: flex-start;
+                  align-items: center;
+                  text-decoration: none;
+                  color: colors.$main-color;
+                  margin: 0 auto;
+
+                  .icon {
+                    svg {
+                      font-size: 3em;
+                      width: 1em;
+                      text-align: center;
+                      color: transparent;
+                      stroke-width: 3px;
+                      stroke: colors.$ppg-red;
+                      margin-right: 0.25em;
+                    }
+                  }
+
+                  .phone,
+                  .email,
+                  .street-address {
+                    h3 {
+                      font-size: 1em;
+                      font-weight: 300;
+
+                      span {
+                        font-size: 1.2em;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//To control the coverage of images just apply the class to img tag
+.cover-top {
+  object-fit: cover;
+  object-position: top;
+}
+
+.cover-center {
+  object-fit: cover;
+  object-position: center;
+}
+
+.cover-bottom {
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.fill {
+  object-fit: fill;
+  object-position: center;
+}
+
+.contain {
+  object-fit: contain;
+  object-position: center;
+}
+
+// .modal-backdrop.show{
+//     position: relative;
+//     z-index: -20;
+//     display: none;
+// }
+
+.arrow-up-down {
+  transition: all 1s ease-in-out;
+  transform: scaleY(-1);
+}
